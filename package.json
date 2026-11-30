@@ -1,0 +1,8 @@
+{
+  "name": "mops-gift-notify",
+  "version": "1.0.0",
+  "dependencies": {
+    "axios": "^1.7.9",
+    "rss-parser": "^3.13.0"
+  }
+}
