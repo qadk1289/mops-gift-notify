@@ -1,39 +1,25 @@
 const axios = require("axios");
-const fs = require("fs");
+const Parser = require("rss-parser");
 
-const BOT_TOKEN = process.env.BOT_TOKEN;
-const CHAT_ID = process.env.CHAT_ID;
-
-const giftDB = JSON.parse(
-  fs.readFileSync("./giftDatabase.json", "utf8")
-);
-
-async function sendTelegram(msg) {
-  await axios.post(
-    `https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`,
-    {
-      chat_id: CHAT_ID,
-      text: msg
-    }
-  );
-}
+const parser = new Parser();
 
 async function main() {
 
-  let msg = "🎁 股東會紀念品追蹤\n\n";
+  const feed = await parser.parseURL(
+    "https://mopsov.twse.com.tw/nas/rss/mopsrss201002.xml"
+  );
 
-  Object.entries(giftDB).forEach(([id, data]) => {
+  const item = feed.items[0];
 
-    msg +=
-`${id} ${data.name}
+  console.log("TITLE");
+  console.log(item.title);
 
-紀念品：${data.gift}
-零股可領：${data.oddLot ? "是" : "否"}
+  console.log("LINK");
+  console.log(item.link);
 
-`;
-  });
+  console.log("DESCRIPTION");
+  console.log(item.content || item.contentSnippet || item.summary);
 
-  await sendTelegram(msg);
 }
 
 main();
