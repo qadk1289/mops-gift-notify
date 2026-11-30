@@ -1,38 +1,14 @@
 {
-  "2881": {
-    "name": "富邦金",
-    "gift": "保溫杯",
-    "year": "2026",
-    "oddLot": true
-  },
-  "2882": {
-    "name": "國泰金",
-    "gift": "商品卡",
-    "year": "2026",
-    "oddLot": true
-  },
-  "2883": {
-    "name": "凱基金",
-    "gift": "超商商品卡",
-    "year": "2026",
-    "oddLot": true
-  },
-  "2884": {
-    "name": "玉山金",
-    "gift": "超商商品卡",
-    "year": "2026",
-    "oddLot": true
-  },
-  "2885": {
-    "name": "元大金",
-    "gift": "禮券",
-    "year": "2026",
-    "oddLot": true
-  },
-  "2891": {
-    "name": "中信金",
-    "gift": "商品卡",
-    "year": "2026",
-    "oddLot": true
-  }
+  "2880":{"name":"華南金","gift":"商品卡","oddLot":true},
+  "2881":{"name":"富邦金","gift":"保溫杯","oddLot":true},
+  "2882":{"name":"國泰金","gift":"商品卡","oddLot":true},
+  "2883":{"name":"凱基金","gift":"超商商品卡","oddLot":true},
+  "2884":{"name":"玉山金","gift":"超商商品卡","oddLot":true},
+  "2885":{"name":"元大金","gift":"禮券","oddLot":true},
+  "2886":{"name":"兆豐金","gift":"商品卡","oddLot":true},
+  "2887":{"name":"台新金","gift":"商品卡","oddLot":true},
+  "2890":{"name":"永豐金","gift":"商品卡","oddLot":true},
+  "2891":{"name":"中信金","gift":"商品卡","oddLot":true},
+  "2603":{"name":"長榮","gift":"無","oddLot":false},
+  "2618":{"name":"長榮航","gift":"旅行用品","oddLot":true}
 }
