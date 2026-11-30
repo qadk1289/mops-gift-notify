@@ -20,60 +20,20 @@ async function sendTelegram(msg) {
 
 async function main() {
 
-  const rss = await axios.get(
-    "https://mopsov.twse.com.tw/nas/rss/mopsrss201002.xml"
-  );
+  let msg = "🎁 股東會紀念品追蹤\n\n";
 
-  const xml = rss.data;
+  Object.entries(giftDB).forEach(([id, data]) => {
 
-  const matches =
-    [...xml.matchAll(/\((\d{4})\)/g)];
+    msg +=
+`${id} ${data.name}
 
-  const stocks =
-    [...new Set(matches.map(x => x[1]))];
+紀念品：${data.gift}
+零股可領：${data.oddLot ? "是" : "否"}
 
-  let messages = [];
+`;
+  });
 
-  for (const stockId of stocks) {
-
-    if (!giftDB[stockId])
-      continue;
-
-    const company =
-      giftDB[stockId];
-
-    let stars = "★★★";
-
-    if (company.oddLot)
-      stars = "★★★★★";
-
-    messages.push(
-`${stars}
-
-${stockId} ${company.name}
-
-去年紀念品：
-${company.gift}
-
-零股可領：
-${company.oddLot ? "是" : "否"}`
-    );
-  }
-
-  if (messages.length === 0) {
-
-    await sendTelegram(
-      "今日無追蹤股票公告"
-    );
-
-    return;
-  }
-
-  await sendTelegram(
-`🎁 股東會紀念品追蹤
-
-${messages.join("\n\n")}`
-  );
+  await sendTelegram(msg);
 }
 
 main();
